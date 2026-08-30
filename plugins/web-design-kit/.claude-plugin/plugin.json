@@ -1,0 +1,11 @@
+{
+  "name": "web-design-kit",
+  "version": "0.1.0",
+  "description": "Веб-дизайн комплект: ставит арсенал из 30+ публичных скиллов, маршрутизирует задачу к нужной связке и держит планку качества лендинга",
+  "author": {
+    "name": "Конев Сергей · IKIGAI PROMOTION",
+    "url": "https://ikigaipromotion.kz"
+  },
+  "homepage": "https://github.com/ikigai-promotion-kz/ikigai-web-design-kit",
+  "keywords": ["web", "design", "landing", "frontend", "ui", "ux", "audit", "conversion"]
+}

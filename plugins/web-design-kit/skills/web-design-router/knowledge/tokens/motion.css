@@ -1,0 +1,47 @@
+/* Токены движения
+ * Прин­цип: анимируем только compositor-friendly свойства (transform, opacity, filter, clip-path).
+ * Уважаем prefers-reduced-motion.
+ */
+
+:root {
+  /* Длительности */
+  --duration-instant: 100ms;
+  --duration-fast:    150ms;
+  --duration-normal:  300ms;
+  --duration-slow:    500ms;
+  --duration-slower:  800ms;
+  --duration-cinematic: 1200ms;
+
+  /* Кривые */
+  --ease-linear:    linear;
+  --ease-in:        cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:       cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out:    cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+
+  /* Семантическая матрица easing (кривая — не декор, а смысл).
+   * Выбирай по задаче внимания, не по красоте кривой:
+   *   --ease-enter  вход/появление UI-элемента (мяч катится до остановки → отзывчивость)  ← дефолт
+   *   --ease-exit   уход/исчезновение из кадра (тяжёлый объект набирает скорость)
+   *   --ease-move   сложный переход между состояниями (разгон + торможение)
+   *   --ease-accent акцентный вход текста/CTA (лёгкий перелёт с возвратом)
+   *   --ease-hero   киногеройный вход hero-элемента (резкий выброс с плавным доездом) */
+  --ease-enter:  var(--ease-out);
+  --ease-exit:   var(--ease-in);
+  --ease-move:   var(--ease-in-out);
+  --ease-accent: var(--ease-out-back);
+  --ease-hero:   var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

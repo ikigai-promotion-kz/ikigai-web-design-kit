@@ -1,0 +1,18 @@
+{
+  "name": "ikigai-web-design-kit",
+  "owner": {
+    "name": "Конев Сергей · IKIGAI PROMOTION",
+    "url": "https://ikigaipromotion.kz"
+  },
+  "metadata": {
+    "description": "Веб-дизайн комплект: 30+ скиллов, планка качества лендинга и адверсариальный аудит прямо в Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "web-design-kit",
+      "source": "./plugins/web-design-kit",
+      "description": "Роутер веб-задач, установщик арсенала, планка качества и команды аудита лендинга",
+      "version": "0.1.0"
+    }
+  ]
+}
